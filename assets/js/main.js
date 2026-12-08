@@ -1,0 +1,200 @@
+/*==================== MENU SHOW Y HIDDEN ====================*/
+const navMenu = document.getElementById('nav-menu'),
+      navToggle = document.getElementById('nav-toggle'),
+      navClose = document.getElementById('nav-close')
+
+/*===== MENU SHOW =====*/
+/* Validate if constant exist s */
+if(navToggle){
+    navToggle.addEventListener('click', () =>{
+        navMenu.classList.add('show-menu')
+    })
+}
+
+/*===== MENU HIDDEN =====*/
+/* Validate if constant exists */
+if(navClose){
+    navClose.addEventListener('click', () =>{
+        navMenu.classList.remove('show-menu')
+    })
+}
+
+/*==================== REMOVE MENU MOBILE ====================*/
+const navLink = document.querySelectorAll('.nav__link')
+
+function linkAction(){
+    const navMenu = document.getElementById('nav-menu')
+    // When we click on each nav__link, we remove the show-menu class
+    navMenu.classList.remove('show-menu')
+}
+navLink.forEach(n => n.addEventListener('click', linkAction))
+
+/*==================== ACCORDION SKILLS ====================*/
+const skillsContent = document.getElementsByClassName("skills__content"),
+      skillsHeader = document.querySelectorAll(' .skills__header')
+    
+function toggleskills(){
+    let itemClass = this.parentNode.className
+
+    for (let i = 0; i < skillsContent.length ; i++){
+        skillsContent[i].className='skills__content skills__close'
+    }
+    if(itemClass ==='skills__content skills__close'){
+        this.parentNode.className = 'skills__content skills__open'
+    }
+}
+
+skillsHeader.forEach((el) => {
+    el.addEventListener('click', toggleskills)
+})
+
+/*==================== QUALIFICATION TABS ====================*/
+const tabs = document.querySelectorAll('[data-target]')
+const tabContents = document.querySelectorAll('[data-content]')
+
+tabs.forEach(tab =>{
+    tab.addEventListener('click', () =>{
+        const target = document.querySelector(tab.dataset.target)
+
+        tabContents.forEach(tabContent =>{
+            tabContent.classList.remove('qualification__active')
+        })
+        target.classList.add('qualification__active')
+
+        tabs.forEach(tab =>{
+            tab.classList.remove('qualification__active')
+        })
+        tab.classList.add('qualification__active')
+    })
+})
+/*==================== SERVICES MODAL ====================*/
+const modalViews = document.querySelectorAll('.services__modal'),
+      modalBtns = document.querySelectorAll('.services__button'),
+      modalCloses = document.querySelectorAll('.services__modal-close')
+
+let modal = function(modalClick){
+    modalViews[modalClick].classList.add('active-modal')
+}
+
+modalBtns.forEach((modalBtn, i) =>{
+    modalBtn.addEventListener('click', () =>{
+        modal(i)
+    })
+})
+
+modalCloses.forEach((modalClose) =>{
+    modalClose.addEventListener('click', () =>{
+        modalViews.forEach((modalView) =>{
+            modalView.classList.remove('active-modal')
+        })
+    })
+})
+
+/*==================== PORTFOLIO SWIPER  ====================*/
+let swiperPortfolio = new Swiper('.portfolio__container', {
+    cssMode: false,
+    loop: true,
+
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    pagination: {
+      el: '.portfolio__container .swiper-pagination',
+      clickable: true,
+    },
+});
+
+/*==================== TESTIMONIAL ====================*/
+let swiperTestimonial = new Swiper('.testimonial__container', {
+    loop: true,
+    grabCursor: true,
+    spaceBetween: 48,
+
+    pagination: {
+      el: '.testimonial__container .swiper-pagination',
+      clickable: true,
+      dynamicBullets: true,
+    },
+    breakpoints:{
+        568:{
+            slidesPerView: 2,
+        }
+    },
+});
+
+const themeButton = document.getElementById('theme-button')
+function applyTheme(dark) {
+    document.body.classList.toggle('dark-theme', dark)
+    themeButton.classList.toggle('uil-sun', dark)
+    themeButton.classList.toggle('uil-moon', !dark)
+    themeButton.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme')
+}
+applyTheme(localStorage.getItem('selected-theme') !== 'light')
+themeButton.onclick = () => {
+    const dark = !document.body.classList.contains('dark-theme')
+    applyTheme(dark)
+    localStorage.setItem('selected-theme', dark ? 'dark' : 'light')
+}
+
+function updateScroll() {
+    let current = navLink[0]
+    for (const link of navLink) {
+        if (document.querySelector(link.hash).getBoundingClientRect().top <= 110) current = link
+    }
+    navLink.forEach(link => link.classList.toggle('active-link', link === current))
+    document.querySelector('.header').classList.toggle('scroll-header', scrollY >= 80)
+    document.querySelector('.scrollup').classList.toggle('show-scroll', scrollY > 560)
+}
+window.addEventListener('scroll', updateScroll, {passive:true})
+updateScroll()
+
+for (const control of [themeButton, navToggle, navClose, ...skillsHeader, ...tabs, ...modalBtns, ...modalCloses]) {
+    control.tabIndex = 0
+    control.setAttribute('role','button')
+    control.addEventListener('keydown', event => {
+        if (['Enter',' '].includes(event.key)) {
+            event.preventDefault()
+            control.click()
+        }
+    })
+}
+navToggle.setAttribute('aria-label','Open navigation')
+navClose.setAttribute('aria-label','Close navigation')
+document.querySelector('.scrollup').setAttribute('aria-label','Back to top')
+document.querySelectorAll('.home__social-icon,.footer__social').forEach(link => {
+    link.setAttribute('aria-label',new URL(link.href).hostname.replace('www.',''))
+})
+modalViews.forEach((view,index) => {
+    view.setAttribute('role','dialog')
+    view.setAttribute('aria-modal','true')
+    view.setAttribute('aria-label',view.querySelector('h4').textContent.trim())
+    modalCloses[index].setAttribute('aria-label','Close details')
+    modalBtns[index].addEventListener('click',()=>modalCloses[index].focus())
+    modalCloses[index].addEventListener('click',()=>modalBtns[index].focus())
+    view.onclick = event => {
+        if (event.target === view) modalCloses[index].click()
+    }
+})
+document.addEventListener('keydown',event => {
+    const dialog = document.querySelector('.active-modal')
+    if (dialog && event.key === 'Tab') event.preventDefault()
+    if (event.key !== 'Escape') return
+    if (dialog) dialog.querySelector('.services__modal-close').click()
+    if (navMenu.classList.contains('show-menu')) {
+        linkAction()
+        navToggle.focus()
+    }
+})
+document.addEventListener('click',event => {
+    if (!navToggle.contains(event.target) && !navMenu.contains(event.target)) linkAction()
+    navToggle.setAttribute('aria-expanded',navMenu.classList.contains('show-menu'))
+    skillsHeader.forEach(header => header.setAttribute('aria-expanded',header.parentElement.classList.contains('skills__open')))
+    tabs.forEach(tab => tab.setAttribute('aria-pressed',tab.classList.contains('qualification__active')))
+})
+document.querySelector('.contact__form').onsubmit = event => {
+    event.preventDefault()
+    const fields = new FormData(event.currentTarget)
+    const body = fields.get('message') + '\n\n' + fields.get('name') + '\n' + fields.get('email')
+    location.href = 'mailto:pathik455@gmail.com?subject=' + encodeURIComponent(fields.get('project')) + '&body=' + encodeURIComponent(body)
+}

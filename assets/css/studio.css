@@ -40,7 +40,7 @@ body.dark-theme {
 }
 .nav__list {align-items:center}
 a,.button,.services__content {transition:color .2s,background .2s,transform .25s}
-.button:hover,.services__content:hover {transform:translateY(-3px)}
+.button:hover {transform:translateY(-3px)}
 .home {
   background:linear-gradient(#8881 1px,transparent 1px),linear-gradient(90deg,#8881 1px,transparent 1px);
   background-size:64px 64px;
@@ -178,7 +178,7 @@ section {scroll-margin-top:84px}
 .contact__form button {border:none;font:inherit;cursor:pointer}
 .contact__form,.contact__inputs,.contact__content {min-width:0;max-width:100%}
 .contact__input {box-sizing:border-box}
-.services__content:hover {transform:none;border-color:var(--first-color)}
+.services__content:hover {border-color:var(--first-color)}
 .services__modal {z-index:1000}
 .services__modal-content {max-height:80dvh;overflow:auto;background:var(--container-color)}
 body:has(.active-modal) {overflow:hidden}
@@ -331,3 +331,4 @@ body:has(.services__modal.active-modal) {overflow:auto}
 @media(prefers-reduced-motion:reduce){
   .services__container *,.services__container *::before {transition-delay:0s!important}
 }
+.services__content .services__button:hover,.services__content .services__button:hover .button__icon {transform:none}

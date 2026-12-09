@@ -72,22 +72,37 @@ const modalViews = document.querySelectorAll('.services__modal'),
       modalBtns = document.querySelectorAll('.services__button'),
       modalCloses = document.querySelectorAll('.services__modal-close')
 
-let modal = function(modalClick){
-    modalViews[modalClick].classList.add('active-modal')
+function showService(selected) {
+    modalViews.forEach((panel, index) => {
+        const open = index === selected
+        panel.classList.toggle('active-modal', open)
+        modalBtns[index].setAttribute('aria-expanded', String(open))
+    })
 }
 
-modalBtns.forEach((modalBtn, i) =>{
-    modalBtn.addEventListener('click', () =>{
-        modal(i)
-    })
-})
-
-modalCloses.forEach((modalClose) =>{
-    modalClose.addEventListener('click', () =>{
-        modalViews.forEach((modalView) =>{
-            modalView.classList.remove('active-modal')
+modalViews.forEach((panel, index) => {
+    panel.id = 'service-' + index
+    panel.setAttribute('role', 'region')
+    panel.setAttribute('aria-label', panel.querySelector('h4').textContent.trim())
+    const trigger = modalBtns[index]
+    const close = modalCloses[index]
+    trigger.setAttribute('aria-controls', panel.id)
+    trigger.setAttribute('aria-expanded', 'false')
+    close.setAttribute('aria-label', 'Close details')
+    trigger.onclick = () => {
+        showService(index)
+        close.focus({preventScroll:true})
+        requestAnimationFrame(async () => {
+            await Promise.allSettled(panel.getAnimations().map(animation => animation.finished))
+            if (panel.classList.contains('active-modal')) {
+                panel.parentElement.scrollIntoView({block:'nearest'})
+            }
         })
-    })
+    }
+    close.onclick = () => {
+        showService(-1)
+        trigger.focus({preventScroll:true})
+    }
 })
 
 /*==================== PORTFOLIO SWIPER  ====================*/
@@ -165,20 +180,9 @@ document.querySelector('.scrollup').setAttribute('aria-label','Back to top')
 document.querySelectorAll('.home__social-icon,.footer__social').forEach(link => {
     link.setAttribute('aria-label',new URL(link.href).hostname.replace('www.',''))
 })
-modalViews.forEach((view,index) => {
-    view.setAttribute('role','dialog')
-    view.setAttribute('aria-modal','true')
-    view.setAttribute('aria-label',view.querySelector('h4').textContent.trim())
-    modalCloses[index].setAttribute('aria-label','Close details')
-    modalBtns[index].addEventListener('click',()=>modalCloses[index].focus())
-    modalCloses[index].addEventListener('click',()=>modalBtns[index].focus())
-    view.onclick = event => {
-        if (event.target === view) modalCloses[index].click()
-    }
-})
 document.addEventListener('keydown',event => {
     const dialog = document.querySelector('.active-modal')
-    if (dialog && event.key === 'Tab') event.preventDefault()
+
     if (event.key !== 'Escape') return
     if (dialog) dialog.querySelector('.services__modal-close').click()
     if (navMenu.classList.contains('show-menu')) {

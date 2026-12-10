@@ -116,26 +116,33 @@ a,.button,.services__content {transition:color .2s,background .2s,transform .25s
   isolation:isolate;
   column-gap:clamp(0px,.4vw,8px);
 }
-.nav__list::before {
+.nav__list[data-positioned]::before {
   content:"";
   position:absolute;
-  top:0;
-  left:0;
+  top:var(--pill-top);
+  bottom:var(--pill-bottom);
+  left:var(--pill-left);
+  right:var(--pill-right);
   z-index:-1;
   pointer-events:none;
-  width:var(--pill-width,0px);
-  height:var(--pill-height,0px);
-  transform:translate(var(--pill-x,0px),var(--pill-y,0px));
   background:#25d366;
   border-radius:999px;
-  transition:transform .24s ease, width .24s ease, height .24s ease;
+  transition-property:left, right, top, bottom;
+  transition-duration:var(--left-time,440ms), var(--right-time,440ms),
+                      var(--top-time,440ms), var(--bottom-time,440ms);
+  transition-timing-function:cubic-bezier(.25,.75,.24,1);
 }
+/* Let the trailing edge catch up after the leading edge has settled. */
+.nav__list[data-horizontal="right"] { --left-time:550ms; }
+.nav__list[data-horizontal="left"] { --right-time:550ms; }
+.nav__list[data-vertical="down"] { --top-time:550ms; }
+.nav__list[data-vertical="up"] { --bottom-time:550ms; }
 .header .nav__link {padding:.55rem clamp(.4rem,1vw,.9rem);border-radius:999px}
 .header .nav__link:is(:hover,:focus-visible) {background:#e1f8e8;color:#10351d}
 .header .nav__link.active-link {background:#25d366;color:#021309}
 .header .nav__list[data-positioned] .active-link {background:transparent}
 @media(prefers-reduced-motion:reduce){
-  .nav__list::before,.header .nav__link {transition:none}
+  .nav__list[data-positioned]::before,.header .nav__link {transition:none}
 }
 .header .nav__logo {white-space:nowrap}
 @media(max-width:767px){

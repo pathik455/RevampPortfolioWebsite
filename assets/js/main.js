@@ -153,11 +153,19 @@ themeButton.onclick = () => {
 }
 
 const navList = document.querySelector('.nav__list')
+let previousLink
 function positionCapsule(link) {
-    navList.style.setProperty('--pill-x', link.offsetLeft + 'px')
-    navList.style.setProperty('--pill-y', link.offsetTop + 'px')
-    navList.style.setProperty('--pill-width', link.offsetWidth + 'px')
-    navList.style.setProperty('--pill-height', link.offsetHeight + 'px')
+    const left = link.offsetLeft
+    const top = link.offsetTop
+    if (previousLink && previousLink !== link) {
+        navList.dataset.horizontal = left >= previousLink.offsetLeft ? 'right' : 'left'
+        navList.dataset.vertical = top >= previousLink.offsetTop ? 'down' : 'up'
+    }
+    previousLink = link
+    navList.style.setProperty('--pill-left', left + 'px')
+    navList.style.setProperty('--pill-right', (navList.clientWidth - left - link.offsetWidth) + 'px')
+    navList.style.setProperty('--pill-top', top + 'px')
+    navList.style.setProperty('--pill-bottom', (navList.clientHeight - top - link.offsetHeight) + 'px')
     navList.dataset.positioned = ''
 }
 

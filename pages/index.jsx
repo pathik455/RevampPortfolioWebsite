@@ -14,7 +14,8 @@ export default function Portfolio({ content }) {
   const [ready, setReady] = useState(false)
   return <>
     <Head>
-      <title>Pathik Shah · Full-Stack Developer</title>
+      <title>Pathik Shah | AI Engineering &amp; Data Systems</title>
+      <meta name="description" content="Pathik Shah is a software engineer focused on AI engineering, with production experience in data ingestion, observability, and automation." />
       <link rel="stylesheet" href="/assets/css/line.css" />
       <link rel="stylesheet" href="/assets/css/swiper-bundle.min.css" />
       <link rel="stylesheet" href="/assets/css/styles.css" />

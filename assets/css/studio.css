@@ -404,3 +404,95 @@ body:not(.dark-theme) .skills__bar { background-color: #d5e5da; }
   .header .nav__link { justify-content: center; min-height: 3.5rem; gap: .25rem; }
   .header .nav__toggle { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
 }
+
+#experience .section__title,
+#skills .section__title,
+#portfolio .section__title,
+#about .section__title {
+  margin-bottom: 1.75rem;
+}
+
+.qualification__container {
+  max-width: 56rem;
+}
+
+.qualification__tabs {
+  justify-content: center;
+  gap: .5rem;
+}
+
+.qualification__button {
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-color);
+}
+
+.qualification__button.qualification__active {
+  border-color: currentColor;
+}
+
+.qualification__button:focus-visible {
+  outline: 2px solid var(--first-color);
+  outline-offset: 3px;
+}
+
+.experience__entries.qualification__active[data-content],
+.expertise__grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.experience__card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid #8884;
+  border-radius: 1rem;
+  background: var(--container-color);
+}
+
+.experience__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+
+.experience__header h3 {
+  font-size: var(--h2-font-size);
+}
+
+.experience__header h3 + p,
+.expertise__grid h3 + p {
+  margin-top: .5rem;
+}
+
+.experience__dates {
+  font-size: var(--small-font-size);
+}
+
+.experience__details {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #8884;
+}
+
+.experience__details h4 {
+  margin-bottom: .35rem;
+  font-size: var(--normal-font-size);
+}
+
+.experience__details p + p {
+  margin-top: .55rem;
+}
+
+@media (min-width: 768px) {
+  .expertise__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

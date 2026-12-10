@@ -291,21 +291,6 @@ img{
     color: var(--first-color);
 }
 
-.home__insta:hover{
-    color: palevioletred;
-}
-.home__linkedin:hover{
-    color: rgb(0, 132, 255); 
-}
-.home__github:hover{
-    color: rgb(0, 0, 0);
-}
-.home__youtube:hover{
-    color: rgb(250, 62, 28);
-}
-.home__x:hover{
-    color: var(--first-color);
-}
 
 .home__blob{
     width: 200px;
@@ -957,18 +942,6 @@ img{
     margin-right: var(--mb-1-5);
 }
 
-.footer__insta:hover{
-    color: palevioletred;
-}
-.footer__x:hover{
-    color: var(--first-color-lighter);
-}
-.footer__github:hover{
-    color: rgb(0, 0, 0);
-}
-.footer__youtube:hover{
-    color: rgb(250, 62, 28);
-}
 
 .footer__copy{
     font-size: var(--smaller-font-size);

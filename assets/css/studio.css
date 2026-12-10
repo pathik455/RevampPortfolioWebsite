@@ -202,7 +202,35 @@ body:has(.active-modal) {overflow:hidden}
 .portfolio__content {padding-inline:3rem}
 .scrollup {color:#05150a;background:#25d366}
 .scrollup__icon {color:inherit}
-.home__social-icon:hover {color:var(--first-color)}
+/* Normalize the painted height within each logo's SVG viewBox. */
+.home__social, .footer__socials {
+  display: flex;
+  align-items: center;
+  gap: clamp(.35rem, 2vw, 1rem);
+}
+.home__social-icon, .footer__social {
+  display: inline-grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 2rem;
+  margin: 0;
+  line-height: 1;
+}
+.home__social .uil, .footer__socials .uil {
+  display: block;
+  font-size: calc(1.125rem * var(--logo-scale));
+}
+.home__social .uil::before, .footer__socials .uil::before { display: block; }
+.uil-x-logo    { --logo-scale: 1.106; --brand-color: var(--brand-mono, #000); }
+.uil-youtube   { --logo-scale: 1.552; --brand-color: #ff0000; }
+.uil-linkedin  { --logo-scale: 1.200; --brand-color: #0a66c2; }
+.uil-github    { --logo-scale: 1.230; --brand-color: var(--brand-mono, #24292f); }
+.uil-instagram { --logo-scale: 1.200; --brand-color: #e1306c; }
+.uil-discord   { --logo-scale: 1.312; --brand-color: #5865f2; }
+.dark-theme .home__social, .footer__socials { --brand-mono: #fff; }
+:is(.home__social-icon, .footer__social):is(:hover, :focus-visible) .uil {
+  color: var(--brand-color);
+}
 @media(max-width:767px){
   .qualification__data {column-gap:.75rem;overflow-wrap:anywhere}
   .qualification__button {font-size:1rem}

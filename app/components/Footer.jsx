@@ -7,18 +7,6 @@ export default function Footer() {
             <h1 className="footer__title">Pathik</h1>
             <span className="footer__subtitle">AI Engineering · Data Systems</span>
           </div>
-          <ul className="footer__links">
-            <li>
-              <a href="#experience" className="footer__link">Experience</a>
-            </li>
-            <li>
-              <a href="#portfolio" className="footer__link">Portfolio</a>
-            </li>
-            <li>
-              <a href="#contact" className="footer__link">Contact</a>
-            </li>
-          </ul>
-
           <div className="footer__socials">
             <a href="https://x.com/pathik455" target="_blank" className="footer__social" aria-label="Pathik Shah on X">
               <i className="uil uil-x-logo footer__x" aria-hidden="true"></i>

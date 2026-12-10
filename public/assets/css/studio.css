@@ -44,22 +44,26 @@ a,.button,.services__content {transition:color .2s,background .2s,transform .25s
 .home {
   background:linear-gradient(#8881 1px,transparent 1px),linear-gradient(90deg,#8881 1px,transparent 1px);
   background-size:64px 64px;
-  padding:clamp(7rem,13vh,10rem) 0 3rem;
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  align-items:center;
+  padding:clamp(8.75rem,16.25vh,12.5rem) 0 3.75rem;
 }
 .home__container {gap:2rem}
 .home__content {
   padding:0;grid-template-columns:1.1fr 1fr;
-  grid-template-areas:'copy art' 'social art';gap:2rem 6%;
+  grid-template-areas:'copy art' 'social art';gap:2.5rem 6%;
 }
 .home__data {grid-area:copy;display:flex;flex-direction:column;align-items:flex-start}
 .home__subtitle,.section__subtitle {
   font:500 .81rem 'JetBrains Mono',monospace;
   letter-spacing:.09em;text-transform:uppercase;color:var(--first-color)
 }
-.home__subtitle {order:-1;margin-bottom:1.5rem}
+.home__subtitle {order:-1;margin-bottom:1.875rem}
 .home__title {font-size:clamp(5rem,10vw,9rem);line-height:.88;letter-spacing:-.085em;font-weight:800}
 .home__title span {color:#25d366}
-.home__description {max-width:47ch;margin:2rem 0}
+.home__description {max-width:47ch;margin:2.5rem 0}
 .home__social {grid-area:social;display:flex;gap:1.25rem;transform:none}
 .home__social-icon {color:var(--title-color);font-size:1.45rem}
 .home__img {
@@ -90,7 +94,7 @@ a,.button,.services__content {transition:color .2s,background .2s,transform .25s
   .home__title br {display:none}
   .home__title br+* {margin:0}
   .home__title {font-size:12vw}
-  .home__description {margin:1.3rem 0}
+  .home__description {margin:1.625rem 0}
 }
 @media(prefers-reduced-motion:reduce){
   html {scroll-behavior:auto}

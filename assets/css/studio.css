@@ -391,3 +391,16 @@ body:has(.services__modal.active-modal) {overflow:auto}
   .services__container *,.services__container *::before {transition-delay:0s!important}
 }
 .services__content .services__button:hover,.services__content .services__button:hover .button__icon {transform:none}
+
+body:not(.dark-theme) .skills__bar { background-color: #d5e5da; }
+.nav__toggle { background: transparent; border: 0; }
+.nav__toggle svg { display: block; }
+.nav__toggle[aria-expanded="false"] .collapse-icon,
+.nav__toggle[aria-expanded="true"] .expand-icon { display: none; }
+
+@media (max-width: 767px) {
+  .header .nav__menu { padding: 1rem; }
+  .header .nav__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .header .nav__link { justify-content: center; min-height: 3.5rem; gap: .25rem; }
+  .header .nav__toggle { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+}

@@ -152,17 +152,42 @@ themeButton.onclick = () => {
     localStorage.setItem('selected-theme', dark ? 'dark' : 'light')
 }
 
+const navList = document.querySelector('.nav__list')
+function positionCapsule(link) {
+    navList.style.setProperty('--pill-x', link.offsetLeft + 'px')
+    navList.style.setProperty('--pill-y', link.offsetTop + 'px')
+    navList.style.setProperty('--pill-width', link.offsetWidth + 'px')
+    navList.style.setProperty('--pill-height', link.offsetHeight + 'px')
+    navList.dataset.positioned = ''
+}
+
 function updateScroll() {
     let current = navLink[0]
     for (const link of navLink) {
         if (document.querySelector(link.hash).getBoundingClientRect().top <= 110) current = link
     }
-    navLink.forEach(link => link.classList.toggle('active-link', link === current))
+    if (scrollY > 0 && window.innerHeight + scrollY >= document.documentElement.scrollHeight - 1) {
+        current = navLink[navLink.length - 1]
+    }
+    if (current.getAttribute('aria-current') !== 'location') {
+        navLink.forEach(link => {
+            link.classList.toggle('active-link', link === current)
+            if (link === current) link.setAttribute('aria-current', 'location')
+            else link.removeAttribute('aria-current')
+        })
+        positionCapsule(current)
+    }
     document.querySelector('.header').classList.toggle('scroll-header', scrollY >= 80)
     document.querySelector('.scrollup').classList.toggle('show-scroll', scrollY > 560)
 }
 window.addEventListener('scroll', updateScroll, {passive:true})
 updateScroll()
+const navResize = new ResizeObserver(() => {
+    updateScroll()
+    positionCapsule(navList.querySelector('.active-link'))
+})
+navResize.observe(navList)
+navLink.forEach(link => navResize.observe(link))
 
 for (const control of [themeButton, navToggle, navClose, ...skillsHeader, ...tabs, ...modalBtns, ...modalCloses]) {
     control.tabIndex = 0

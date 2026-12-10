@@ -964,7 +964,10 @@ img{
     bottom: -20%;
     background-color: var(--first-color);
     opacity: .8;
-    padding: 0 .3rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    aspect-ratio: 1;
     border-radius: 50%;
     z-index: var(--z-tooltip);
     transition: .4s;
@@ -977,6 +980,10 @@ img{
 .scrollup__icon{
     font-size: 1.5rem;
     color: #FFF;
+}
+
+.scrollup__icon::before {
+    display: block;
 }
 
 /* Show scroll */

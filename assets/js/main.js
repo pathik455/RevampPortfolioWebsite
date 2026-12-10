@@ -10,80 +10,22 @@ function setMenuOpen(open) {
 navToggle.addEventListener('click', () => setMenuOpen(!navMenu.classList.contains('show-menu')))
 navLink.forEach(link => link.addEventListener('click', () => setMenuOpen(false)))
 
-/*==================== ACCORDION SKILLS ====================*/
-const skillsContent = document.getElementsByClassName("skills__content"),
-      skillsHeader = document.querySelectorAll(' .skills__header')
-    
-function toggleskills(){
-    let itemClass = this.parentNode.className
+/*==================== EXPERIENCE TABS ====================*/
+const experienceButtons = document.querySelectorAll('.qualification__tabs [data-target]')
+const experiencePanels = document.querySelectorAll('.qualification__content[data-content]')
 
-    for (let i = 0; i < skillsContent.length ; i++){
-        skillsContent[i].className='skills__content skills__close'
-    }
-    if(itemClass ==='skills__content skills__close'){
-        this.parentNode.className = 'skills__content skills__open'
-    }
-}
-
-skillsHeader.forEach((el) => {
-    el.addEventListener('click', toggleskills)
-})
-
-/*==================== QUALIFICATION TABS ====================*/
-const tabs = document.querySelectorAll('[data-target]')
-const tabContents = document.querySelectorAll('[data-content]')
-
-tabs.forEach(tab =>{
-    tab.addEventListener('click', () =>{
-        const target = document.querySelector(tab.dataset.target)
-
-        tabContents.forEach(tabContent =>{
-            tabContent.classList.remove('qualification__active')
+experienceButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const selectedPanel = document.querySelector(button.dataset.target)
+        experiencePanels.forEach(panel => {
+            panel.classList.toggle('qualification__active', panel === selectedPanel)
         })
-        target.classList.add('qualification__active')
-
-        tabs.forEach(tab =>{
-            tab.classList.remove('qualification__active')
+        experienceButtons.forEach(control => {
+            const selected = control === button
+            control.classList.toggle('qualification__active', selected)
+            control.setAttribute('aria-pressed', String(selected))
         })
-        tab.classList.add('qualification__active')
     })
-})
-/*==================== SERVICES MODAL ====================*/
-const modalViews = document.querySelectorAll('.services__modal'),
-      modalBtns = document.querySelectorAll('.services__button'),
-      modalCloses = document.querySelectorAll('.services__modal-close')
-
-function showService(selected) {
-    modalViews.forEach((panel, index) => {
-        const open = index === selected
-        panel.classList.toggle('active-modal', open)
-        modalBtns[index].setAttribute('aria-expanded', String(open))
-    })
-}
-
-modalViews.forEach((panel, index) => {
-    panel.id = 'service-' + index
-    panel.setAttribute('role', 'region')
-    panel.setAttribute('aria-label', panel.querySelector('h4').textContent.trim())
-    const trigger = modalBtns[index]
-    const close = modalCloses[index]
-    trigger.setAttribute('aria-controls', panel.id)
-    trigger.setAttribute('aria-expanded', 'false')
-    close.setAttribute('aria-label', 'Close details')
-    trigger.onclick = () => {
-        showService(index)
-        close.focus({preventScroll:true})
-        requestAnimationFrame(async () => {
-            await Promise.allSettled(panel.getAnimations().map(animation => animation.finished))
-            if (panel.classList.contains('active-modal')) {
-                panel.parentElement.scrollIntoView({block:'nearest'})
-            }
-        })
-    }
-    close.onclick = () => {
-        showService(-1)
-        trigger.focus({preventScroll:true})
-    }
 })
 
 /*==================== PORTFOLIO SWIPER  ====================*/
@@ -178,25 +120,20 @@ const navResize = new ResizeObserver(() => {
 navResize.observe(navList)
 navLink.forEach(link => navResize.observe(link))
 
-for (const control of [themeButton, ...skillsHeader, ...tabs, ...modalBtns, ...modalCloses]) {
-    control.tabIndex = 0
-    control.setAttribute('role','button')
-    control.addEventListener('keydown', event => {
-        if (['Enter',' '].includes(event.key)) {
-            event.preventDefault()
-            control.click()
-        }
-    })
-}
+themeButton.tabIndex = 0
+themeButton.setAttribute('role', 'button')
+themeButton.addEventListener('keydown', event => {
+    if (['Enter', ' '].includes(event.key)) {
+        event.preventDefault()
+        themeButton.click()
+    }
+})
 document.querySelector('.scrollup').setAttribute('aria-label','Back to top')
 document.querySelectorAll('.home__social-icon,.footer__social').forEach(link => {
     link.setAttribute('aria-label',new URL(link.href).hostname.replace('www.',''))
 })
 document.addEventListener('keydown',event => {
-    const dialog = document.querySelector('.active-modal')
-
     if (event.key !== 'Escape') return
-    if (dialog) dialog.querySelector('.services__modal-close').click()
     if (navMenu.classList.contains('show-menu')) {
         setMenuOpen(false)
         navToggle.focus()
@@ -205,8 +142,6 @@ document.addEventListener('keydown',event => {
 document.addEventListener('click',event => {
     if (!navToggle.contains(event.target) && !navMenu.contains(event.target)) setMenuOpen(false)
     navToggle.setAttribute('aria-expanded',navMenu.classList.contains('show-menu'))
-    skillsHeader.forEach(header => header.setAttribute('aria-expanded',header.parentElement.classList.contains('skills__open')))
-    tabs.forEach(tab => tab.setAttribute('aria-pressed',tab.classList.contains('qualification__active')))
 })
 document.querySelector('.contact__form').onsubmit = event => {
     event.preventDefault()

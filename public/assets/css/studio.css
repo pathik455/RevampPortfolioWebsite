@@ -439,7 +439,7 @@ body:not(.dark-theme) .skills__bar { background-color: #d5e5da; }
   outline-offset: 3px;
 }
 
-.experience__entries.qualification__active[data-content],
+.experience__entries,
 .expertise__grid {
   display: grid;
   gap: 1rem;
@@ -495,4 +495,18 @@ body:not(.dark-theme) .skills__bar { background-color: #d5e5da; }
   .expertise__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+button.change-theme {
+  border: 0;
+  background: transparent;
+}
+
+body {
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body ::selection {
+  background: oklch(87.1% .15 154.449);
+  color: #000;
 }

@@ -1,33 +1,14 @@
-/*==================== MENU SHOW Y HIDDEN ====================*/
-const navMenu = document.getElementById('nav-menu'),
-      navToggle = document.getElementById('nav-toggle'),
-      navClose = document.getElementById('nav-close')
-
-/*===== MENU SHOW =====*/
-/* Validate if constant exist s */
-if(navToggle){
-    navToggle.addEventListener('click', () =>{
-        navMenu.classList.add('show-menu')
-    })
-}
-
-/*===== MENU HIDDEN =====*/
-/* Validate if constant exists */
-if(navClose){
-    navClose.addEventListener('click', () =>{
-        navMenu.classList.remove('show-menu')
-    })
-}
-
-/*==================== REMOVE MENU MOBILE ====================*/
+const navMenu = document.getElementById('nav-menu')
+const navToggle = document.getElementById('nav-toggle')
 const navLink = document.querySelectorAll('.nav__link')
 
-function linkAction(){
-    const navMenu = document.getElementById('nav-menu')
-    // When we click on each nav__link, we remove the show-menu class
-    navMenu.classList.remove('show-menu')
+function setMenuOpen(open) {
+    navMenu.classList.toggle('show-menu', open)
+    navToggle.setAttribute('aria-expanded', String(open))
+    navToggle.setAttribute('aria-label', open ? 'Collapse navigation' : 'Expand navigation')
 }
-navLink.forEach(n => n.addEventListener('click', linkAction))
+navToggle.addEventListener('click', () => setMenuOpen(!navMenu.classList.contains('show-menu')))
+navLink.forEach(link => link.addEventListener('click', () => setMenuOpen(false)))
 
 /*==================== ACCORDION SKILLS ====================*/
 const skillsContent = document.getElementsByClassName("skills__content"),
@@ -197,7 +178,7 @@ const navResize = new ResizeObserver(() => {
 navResize.observe(navList)
 navLink.forEach(link => navResize.observe(link))
 
-for (const control of [themeButton, navToggle, navClose, ...skillsHeader, ...tabs, ...modalBtns, ...modalCloses]) {
+for (const control of [themeButton, ...skillsHeader, ...tabs, ...modalBtns, ...modalCloses]) {
     control.tabIndex = 0
     control.setAttribute('role','button')
     control.addEventListener('keydown', event => {
@@ -207,8 +188,6 @@ for (const control of [themeButton, navToggle, navClose, ...skillsHeader, ...tab
         }
     })
 }
-navToggle.setAttribute('aria-label','Open navigation')
-navClose.setAttribute('aria-label','Close navigation')
 document.querySelector('.scrollup').setAttribute('aria-label','Back to top')
 document.querySelectorAll('.home__social-icon,.footer__social').forEach(link => {
     link.setAttribute('aria-label',new URL(link.href).hostname.replace('www.',''))
@@ -219,12 +198,12 @@ document.addEventListener('keydown',event => {
     if (event.key !== 'Escape') return
     if (dialog) dialog.querySelector('.services__modal-close').click()
     if (navMenu.classList.contains('show-menu')) {
-        linkAction()
+        setMenuOpen(false)
         navToggle.focus()
     }
 })
 document.addEventListener('click',event => {
-    if (!navToggle.contains(event.target) && !navMenu.contains(event.target)) linkAction()
+    if (!navToggle.contains(event.target) && !navMenu.contains(event.target)) setMenuOpen(false)
     navToggle.setAttribute('aria-expanded',navMenu.classList.contains('show-menu'))
     skillsHeader.forEach(header => header.setAttribute('aria-expanded',header.parentElement.classList.contains('skills__open')))
     tabs.forEach(tab => tab.setAttribute('aria-pressed',tab.classList.contains('qualification__active')))

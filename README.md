@@ -1,4 +1,4 @@
-# Full-Stack Developer Portfolio
+# Pathik Shah’s Portfolio
 
 **[View the live portfolio on Vercel](https://revamp-portfolio-website.vercel.app/)**
 
@@ -8,7 +8,7 @@ A collection of my web projects, technical skills, education, work experience, a
 
 The design draws on Edocode’s green palette, with floating navigation, an animated portrait, and light and dark themes that remember your preference. The site serves Bricolage Grotesque, Inter, and JetBrains Mono locally.
 
-Next.js 16 and React 19 generate the static site. Tailwind CSS 4 and custom CSS handle styling, and Swiper powers the project and testimonial galleries.
+Next.js 16 App Router and React 19 generate the static site. Custom CSS handles styling, and Swiper powers the project and testimonial galleries.
 
 ## Run locally
 
@@ -23,8 +23,8 @@ Open [localhost:3000](http://localhost:3000).
 
 ## Update the portfolio
 
-- Edit `index.html` to change the content. The Next.js page reads the same markup at build time.
-- Update the design in `assets/css/studio.css` and interactions in `assets/js/main.js`.
-- Replace images in `assets/img/`. The development and build scripts copy assets into `public/assets/` on startup.
+- Edit the section components in `app/components/` to change the content. `app/page.jsx` controls section order and `app/layout.jsx` defines the site metadata.
+- Update the design in `public/assets/css/studio.css`. Navigation, theme, experience tabs, and the contact form use React client components.
+- Replace images in `public/assets/img/`. Next.js serves these files directly.
 
 Run `npm run build` to generate the production site in `out/`.
